@@ -24,7 +24,7 @@ devtools::install_github(repo = 'zrmacc/MargRates')
 
 Consider the following 28-day unadjusted mortality data from a recent
 [COVID-19 clinical
-trial](https://www.nejm.org/doi/full/10.1056/NEJMoa2021436), stratified
+trial](https://pubmed.ncbi.nlm.nih.gov/32678530/), stratified
 by respiratory support at randomization
 
 ``` r

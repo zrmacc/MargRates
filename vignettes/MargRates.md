@@ -132,4 +132,4 @@ The output lists marginal rates in each arm and, for each contrast (risk differe
 
 ## References
 
-- COVID-19 trial data: [RECOVERY Collaborative Group, *NEJM* (2021)](https://www.nejm.org/doi/full/10.1056/NEJMoa2021436).
+- COVID-19 trial data: [RECOVERY Collaborative Group, *NEJM* (2021)](https://pubmed.ncbi.nlm.nih.gov/32678530/).
