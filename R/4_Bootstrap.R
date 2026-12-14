@@ -73,19 +73,15 @@ StatsBoot <- function(
     boot_data <- BootEvents(y0 = y0, n0 = n0, y1 = y1, n1 = n1)
 
     # Marginal stats.
-    boot <- CalcMargStats(
-      y0 = boot_data$y0,
-      n0 = n0,
-      y1 = boot_data$y1,
-      n1 = n1,
-      weights = weights
-    )
-    boot_stats <- boot$Stats
-    boot_rd <- boot_stats$Est[1]
-    boot_rr <- boot_stats$Est[2]
-    boot_or <- boot_stats$Est[3]
-
-    # Output.
+    # Bootstrap intervals need only the point estimates.
+    marg <- MargRate(boot_data$y0, n0, boot_data$y1, n1, weights)
+    p0 <- marg$p0
+    p1 <- marg$p1
+    boot_rd <- p1 - p0
+    boot_rr <- if (p0 > 0) p1 / p0 else NA_real_
+    boot_or <- if (p0 > 0 && p0 < 1 && p1 > 0 && p1 < 1) {
+      (p1 / (1 - p1)) / (p0 / (1 - p0))
+    } else NA_real_
     out <- c(
       "RD" = boot_rd,
       "RR" = boot_rr,
