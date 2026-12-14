@@ -56,7 +56,7 @@
     stop("alpha must be in (0, 1).", call. = FALSE)
   }
   if (require_reps) {
-    if (is.null(reps) || length(reps) != 1 || !is.finite(reps) || reps < 1) {
+    if (is.null(reps) || length(reps) != 1 || !is.finite(reps) || reps < 1 || reps != floor(reps)) {
       stop("reps must be a positive integer when boot or perm is TRUE.", call. = FALSE)
     }
   }

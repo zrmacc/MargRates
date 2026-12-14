@@ -22,6 +22,10 @@ MargRate <- function(y0, n0, y1, n1, weights = NULL) {
   n <- sum(n0 + n1)
   if (is.null(weights)) {
     weights <- (n0 + n1) / n
+  } else {
+    if (length(weights) != length(n0) || any(!is.finite(weights) | weights < 0) ||
+        sum(weights) <= 0) stop("Supply nonnegative stratum weights with a positive sum.")
+    weights <- weights / sum(weights)
   }
   
   # Stratum specific event rates.

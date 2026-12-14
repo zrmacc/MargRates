@@ -15,8 +15,8 @@
   se <- sqrt(v)
   if (se <= 0) {
     se <- NA
-    p_val <- 1
-    lower <- upper <- risk_diff
+    p_val <- NA_real_
+    lower <- upper <- NA_real_
   } else {
     z_stat <- risk_diff / se
     p_val <- 2 * stats::pnorm(q = abs(z_stat), lower.tail = FALSE)
@@ -93,10 +93,10 @@ RiskDiff <- function(y0, n0, y1, n1, weights = NULL, alpha = 0.05) {
   v <- sum(r1 * (1 - r1) / n1 * weights^2) / p1^2 +
     sum(r0 * (1 - r0) / n0 * weights^2) / p0^2
   se <- sqrt(v)
-  if (se <= 0 || !is.finite(se)) {
+  if (!is.finite(se) || se <= 0) {
     se <- NA_real_
-    p_val <- 1
-    lower <- upper <- risk_ratio
+    p_val <- NA_real_
+    lower <- upper <- NA_real_
   } else {
     z_stat <- log(risk_ratio) / se
     p_val <- 2 * stats::pnorm(q = abs(z_stat), lower.tail = FALSE)
@@ -175,10 +175,10 @@ RiskRatio <- function(y0, n0, y1, n1, weights = NULL, alpha = 0.05) {
   v <- sum(r1 * (1 - r1) / n1 * weights^2) / denom1^2 +
     sum(r0 * (1 - r0) / n0 * weights^2) / denom0^2
   se <- sqrt(v)
-  if (se <= 0 || !is.finite(se)) {
+  if (!is.finite(se) || se <= 0) {
     se <- NA_real_
-    p_val <- 1
-    lower <- upper <- odds_ratio
+    p_val <- NA_real_
+    lower <- upper <- NA_real_
   } else {
     z_stat <- log(odds_ratio) / se
     p_val <- 2 * stats::pnorm(q = abs(z_stat), lower.tail = FALSE)

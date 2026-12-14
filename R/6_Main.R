@@ -53,6 +53,7 @@ CompMargRates <- function(
     y1 <- y1[!is_double_zero]
     n0 <- n0[!is_double_zero]
     n1 <- n1[!is_double_zero]
+    if (!is.null(weights)) weights <- weights[!is_double_zero]
     if (length(y0) == 0) {
       stop("No strata remaining after excluding double-zero strata.", call. = FALSE)
     }
